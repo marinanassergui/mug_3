@@ -278,18 +278,18 @@ function initAbout(prefersReducedMotion) {
 
 function initCases(prefersReducedMotion) {
   const title = document.querySelector('.cases-title');
-  const carousel = document.querySelector('.cases-carousel');
-
-  if (!title && !carousel) return;
+  const tiles = document.querySelectorAll('.case-tile');
 
   if (prefersReducedMotion) {
     if (title) title.classList.add('is-visible');
-    if (carousel) carousel.classList.add('is-visible');
+    tiles.forEach((tile) => tile.classList.add('is-visible'));
     return;
   }
 
+  // Each tile reveals as its own row reaches the viewport, so lower rows
+  // still animate in when scrolled to instead of all at once.
   revealOnScroll(title, 0.8);
-  revealOnScroll(carousel, 0.85);
+  tiles.forEach((tile) => revealOnScroll(tile, 0.88));
 }
 
 function initClosing(prefersReducedMotion) {

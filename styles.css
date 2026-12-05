@@ -499,22 +499,21 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ---------------------------------------------------
-   Cases — animated horizontal carousel
+   Cases — 2-column gallery (3 rows)
 --------------------------------------------------- */
 .cases {
-  padding: 140px 0 160px;
-  overflow: hidden;
+  padding: 140px clamp(24px, 4.2vw, 80px) 160px;
 }
 
 .cases-title {
-  padding: 0 clamp(24px, 4.2vw, 80px);
+  max-width: 1800px;
+  margin: 0 auto 48px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(36px, 4.6vw, 56px);
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin: 0 0 48px;
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
@@ -525,67 +524,52 @@ a { text-decoration: none; color: inherit; }
   transform: translateY(0);
 }
 
-.cases-carousel {
-  width: 100%;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-}
-
-.cases-carousel.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.cases-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  --cases-gap: 24px;
-  --cases-pad: clamp(24px, 4.2vw, 80px);
-  gap: var(--cases-gap);
-  padding: 0 var(--cases-pad);
-  animation: casesMarquee 54s linear infinite;
-}
-
-.cases-carousel:hover .cases-track {
-  animation-play-state: paused;
+.cases-grid {
+  max-width: 1800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 24px);
 }
 
 .case-tile {
   position: relative;
   display: block;
-  flex: 0 0 auto;
-  height: clamp(300px, 32vw, 460px);
-  border-radius: 0;
+  aspect-ratio: 1469 / 730;
   overflow: hidden;
   background: var(--card-bg);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+/* Right-column tiles land a beat after their left neighbour. */
+.case-tile:nth-child(even) {
+  transition-delay: 0.12s;
+}
+
+.case-tile.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .case-tile img {
+  width: 100%;
   height: 100%;
-  width: auto;
+  object-fit: cover;
+  object-position: top center;
   display: block;
   transition: transform 0.6s var(--ease-out);
 }
 
 .case-tile:hover img,
 .case-tile:focus-visible img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .case-tile:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: 4px;
-}
-
-@keyframes casesMarquee {
-  from { transform: translateX(0); }
-  /* Shift by exactly one set of tiles: half the track, minus its side
-     padding, plus half a gap — so the duplicate set lands where the
-     first one started and the loop has no visible jump. */
-  to   { transform: translateX(calc(-50% + var(--cases-pad) - var(--cases-gap) / 2)); }
 }
 
 /* ---------------------------------------------------
@@ -877,14 +861,10 @@ a { text-decoration: none; color: inherit; }
   .about-lead,
   .about-text,
   .cases-title,
-  .cases-carousel {
+  .case-tile {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-  .cases-track {
-    animation: none !important;
-    overflow-x: auto;
   }
   .case-tile img {
     transition: none !important;
@@ -936,10 +916,8 @@ a { text-decoration: none; color: inherit; }
   .about-title { font-size: clamp(32px, 9vw, 40px); margin-bottom: 28px; }
   .about-text { font-size: 16px; }
 
-  .cases { padding: 96px 0 120px; }
-  .cases-title { padding: 0 20px; font-size: clamp(32px, 9vw, 40px); }
-  .cases-track { --cases-gap: 14px; --cases-pad: 20px; animation-duration: 36s; }
-  .case-tile { height: clamp(220px, 60vw, 320px); border-radius: 0; }
+  .cases { padding: 96px 20px 120px; }
+  .cases-title { font-size: clamp(32px, 9vw, 40px); }
 
   .ticker-track { gap: 16px; padding: 10px 12px; animation-duration: 10s; }
   .ticker-word { font-size: clamp(16px, 7vw, 24px); }
@@ -991,4 +969,7 @@ a { text-decoration: none; color: inherit; }
     row-gap: 40px;
   }
   .about-media { max-width: 420px; }
+
+  .cases-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .case-tile:nth-child(even) { transition-delay: 0s; }
 }
