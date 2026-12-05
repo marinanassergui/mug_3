@@ -421,14 +421,6 @@ a { text-decoration: none; color: inherit; }
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   column-gap: clamp(40px, 6vw, 120px);
   align-items: center;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-}
-
-.about-inner.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .about-media {
@@ -480,6 +472,30 @@ a { text-decoration: none; color: inherit; }
 
 .about-text:last-child {
   margin-bottom: 0;
+}
+
+/* Entrance: each piece fades up as it scrolls into view (same motion as
+   the Process intro and Cases), with a short stagger when they enter
+   together on wide screens. */
+.about-media,
+.about-title,
+.about-lead,
+.about-text {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.about-title { transition-delay: 0.1s; }
+.about-lead { transition-delay: 0.2s; }
+.about-text { transition-delay: 0.3s; }
+
+.about-media.is-visible,
+.about-title.is-visible,
+.about-lead.is-visible,
+.about-text.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ---------------------------------------------------
@@ -851,7 +867,10 @@ a { text-decoration: none; color: inherit; }
     max-width: 420px;
     margin: 20px 0;
   }
-  .about-inner,
+  .about-media,
+  .about-title,
+  .about-lead,
+  .about-text,
   .cases-title,
   .cases-carousel {
     transition: none !important;

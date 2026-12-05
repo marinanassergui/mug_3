@@ -262,15 +262,18 @@ function initProcess(prefersReducedMotion) {
 }
 
 function initAbout(prefersReducedMotion) {
-  const inner = document.querySelector('.about-inner');
-  if (!inner) return;
+  // Each piece reveals on its own as it reaches the viewport, so on mobile
+  // (photo stacked above the text) the text still animates when it is
+  // actually scrolled into view instead of while still off-screen.
+  const pieces = document.querySelectorAll('.about-media, .about-title, .about-lead, .about-text');
 
-  if (prefersReducedMotion) {
-    inner.classList.add('is-visible');
-    return;
-  }
-
-  revealOnScroll(inner, 0.85);
+  pieces.forEach((el) => {
+    if (prefersReducedMotion) {
+      el.classList.add('is-visible');
+    } else {
+      revealOnScroll(el, 0.85);
+    }
+  });
 }
 
 function initCases(prefersReducedMotion) {
