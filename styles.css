@@ -546,7 +546,7 @@ a { text-decoration: none; color: inherit; }
   --cases-pad: clamp(24px, 4.2vw, 80px);
   gap: var(--cases-gap);
   padding: 0 var(--cases-pad);
-  animation: casesMarquee 45s linear infinite;
+  animation: casesMarquee 54s linear infinite;
 }
 
 .cases-carousel:hover .cases-track {
@@ -938,7 +938,7 @@ a { text-decoration: none; color: inherit; }
 
   .cases { padding: 96px 0 120px; }
   .cases-title { padding: 0 20px; font-size: clamp(32px, 9vw, 40px); }
-  .cases-track { --cases-gap: 14px; --cases-pad: 20px; animation-duration: 30s; }
+  .cases-track { --cases-gap: 14px; --cases-pad: 20px; animation-duration: 36s; }
   .case-tile { height: clamp(220px, 60vw, 320px); border-radius: 0; }
 
   .ticker-track { gap: 16px; padding: 10px 12px; animation-duration: 10s; }
