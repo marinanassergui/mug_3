@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initHeroShowcase(prefersReducedMotion);
   initProcess(prefersReducedMotion);
+  initAbout(prefersReducedMotion);
   initCases(prefersReducedMotion);
   initClosing(prefersReducedMotion);
   initNavAutoHide();
@@ -258,6 +259,18 @@ function initProcess(prefersReducedMotion) {
   });
 
   applyLayout();
+}
+
+function initAbout(prefersReducedMotion) {
+  const inner = document.querySelector('.about-inner');
+  if (!inner) return;
+
+  if (prefersReducedMotion) {
+    inner.classList.add('is-visible');
+    return;
+  }
+
+  revealOnScroll(inner, 0.85);
 }
 
 function initCases(prefersReducedMotion) {
