@@ -542,9 +542,11 @@ a { text-decoration: none; color: inherit; }
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 24px;
-  padding: 0 clamp(24px, 4.2vw, 80px);
-  animation: casesMarquee 36s linear infinite;
+  --cases-gap: 24px;
+  --cases-pad: clamp(24px, 4.2vw, 80px);
+  gap: var(--cases-gap);
+  padding: 0 var(--cases-pad);
+  animation: casesMarquee 45s linear infinite;
 }
 
 .cases-carousel:hover .cases-track {
@@ -580,7 +582,10 @@ a { text-decoration: none; color: inherit; }
 
 @keyframes casesMarquee {
   from { transform: translateX(0); }
-  to   { transform: translateX(calc(-50% - 12px)); }
+  /* Shift by exactly one set of tiles: half the track, minus its side
+     padding, plus half a gap — so the duplicate set lands where the
+     first one started and the loop has no visible jump. */
+  to   { transform: translateX(calc(-50% + var(--cases-pad) - var(--cases-gap) / 2)); }
 }
 
 /* ---------------------------------------------------
@@ -933,7 +938,7 @@ a { text-decoration: none; color: inherit; }
 
   .cases { padding: 96px 0 120px; }
   .cases-title { padding: 0 20px; font-size: clamp(32px, 9vw, 40px); }
-  .cases-track { gap: 14px; padding: 0 20px; animation-duration: 24s; }
+  .cases-track { --cases-gap: 14px; --cases-pad: 20px; animation-duration: 30s; }
   .case-tile { height: clamp(220px, 60vw, 320px); border-radius: 0; }
 
   .ticker-track { gap: 16px; padding: 10px 12px; animation-duration: 10s; }
